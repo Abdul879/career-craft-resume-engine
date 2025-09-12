@@ -12,6 +12,7 @@ const Index = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedResume, setGeneratedResume] = useState("");
+  const [selectedTemplate, setSelectedTemplate] = useState("professional");
 
   const resumeTemplates = [
     { id: "professional", name: "Professional", description: "Clean and modern design for corporate roles" },
@@ -29,50 +30,10 @@ const Index = () => {
     setIsGenerating(true);
     try {
       // Simulate AI processing
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Mock generated resume content
-      const mockResume = `
-# John Doe
-**Software Engineer**
-john.doe@email.com | (555) 123-4567 | LinkedIn: linkedin.com/in/johndoe
+      await new Promise(resolve => setTimeout(resolve, 1200));
 
-## Professional Summary
-Experienced software engineer with 5+ years developing scalable web applications. Proven track record in React, Node.js, and cloud technologies. Passionate about creating efficient solutions and mentoring junior developers.
-
-## Technical Skills
-- **Languages:** JavaScript, TypeScript, Python, Java
-- **Frontend:** React, Vue.js, HTML5, CSS3, Tailwind CSS
-- **Backend:** Node.js, Express, FastAPI, Spring Boot
-- **Databases:** PostgreSQL, MongoDB, Redis
-- **Cloud:** AWS, Docker, Kubernetes
-
-## Work Experience
-
-### Senior Software Engineer | TechCorp Inc.
-*January 2022 - Present*
-- Led development of customer portal serving 50,000+ users
-- Improved application performance by 40% through optimization
-- Mentored 3 junior developers and conducted code reviews
-- Implemented CI/CD pipelines reducing deployment time by 60%
-
-### Software Engineer | StartupXYZ
-*March 2020 - December 2021*
-- Built microservices architecture handling 1M+ daily requests
-- Developed real-time chat feature using WebSocket technology
-- Collaborated with cross-functional teams in Agile environment
-- Reduced bug reports by 35% through comprehensive testing
-
-## Education
-**Bachelor of Science in Computer Science**
-University of Technology | 2016-2020
-
-## Certifications
-- AWS Certified Solutions Architect
-- Certified Kubernetes Administrator (CKA)
-      `;
-      
-      setGeneratedResume(mockResume);
+      const output = generateResume(personalInfo, jobDescription, selectedTemplate);
+      setGeneratedResume(output);
       toast.success("Resume generated successfully!");
     } catch (error) {
       toast.error("Failed to generate resume. Please try again.");
@@ -203,14 +164,24 @@ We are looking for a Senior Software Engineer with 5+ years of experience in Rea
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 gap-3">
-                  {resumeTemplates.map((template) => (
-                    <Card key={template.id} className="cursor-pointer hover:shadow-md transition-shadow border-2 hover:border-primary/20">
-                      <CardContent className="p-4">
-                        <h3 className="font-semibold text-sm">{template.name}</h3>
-                        <p className="text-xs text-muted-foreground mt-1">{template.description}</p>
-                      </CardContent>
-                    </Card>
-                  ))}
+                  {resumeTemplates.map((template) => {
+                    const isActive = selectedTemplate === template.id;
+                    return (
+                      <Card
+                        key={template.id}
+                        onClick={() => setSelectedTemplate(template.id)}
+                        className={`cursor-pointer transition-shadow border-2 hover:shadow-md hover:border-primary/30 ${isActive ? "border-primary ring-1 ring-primary/40" : ""}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isActive}
+                      >
+                        <CardContent className="p-4">
+                          <h3 className="font-semibold text-sm">{template.name}</h3>
+                          <p className="text-xs text-muted-foreground mt-1">{template.description}</p>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
