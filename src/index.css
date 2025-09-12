@@ -6,6 +6,7 @@
 All colors MUST be HSL.
 */
 
+@layer base {
   :root {
     /* Professional Resume Colors */
     --background: 0 0% 98%;
