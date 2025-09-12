@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Download, FileText, User, Briefcase, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { generateResume } from "@/lib/generateResume";
 
 const Index = () => {
   const [personalInfo, setPersonalInfo] = useState("");
