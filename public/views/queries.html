@@ -1,0 +1,35 @@
+<div class="row">
+  <div class="col-md-7">
+    <h4>My Diet Queries</h4>
+    <div class="list-group mb-3">
+      <a class="list-group-item list-group-item-action" ng-repeat="q in queries">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{q.title}}</h5>
+          <small class="text-muted">{{q.created_at | date:'medium'}}</small>
+        </div>
+        <p class="mb-1">{{q.details}}</p>
+        <div ng-if="q.recommendations && q.recommendations.length" class="mt-2">
+          <strong>Recommendations:</strong>
+          <ul>
+            <li ng-repeat="r in q.recommendations">{{r.content}} — <em>{{r.dietitian_name || 'Dietitian'}}</em></li>
+          </ul>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <h4>New Query</h4>
+    <form ng-submit="create()">
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input class="form-control" ng-model="newQuery.title" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Details</label>
+        <textarea class="form-control" ng-model="newQuery.details" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</div>
+
