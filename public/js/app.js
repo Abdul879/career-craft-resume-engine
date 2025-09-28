@@ -9,7 +9,10 @@ app.config(['$routeProvider', '$locationProvider', function($routeProvider, $loc
     .when('/queries', { templateUrl: '/views/queries.html', controller: 'QueriesCtrl' })
     .when('/tips', { templateUrl: '/views/tips.html', controller: 'TipsCtrl' })
     .otherwise({ redirectTo: '/' });
-  // hashbang routing keeps it simple under Apache
+  // Ensure routes use "#/" instead of default "#!/" (AngularJS 1.6+)
+  $locationProvider.hashPrefix('');
+  // Explicitly avoid HTML5 mode to keep hash-based routing
+  // $locationProvider.html5Mode(false);
 }]);
 
 app.run(['$rootScope', 'AuthService', function($rootScope, AuthService) {
