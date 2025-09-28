@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  web:
+    build: .
+    container_name: dietapp-web
+    ports:
+      - "8080:80"
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+      - DB_HOST=db
+      - DB_DATABASE=dietapp
+      - DB_USER=dietuser
+      - DB_PASSWORD=dietpass
+      - APP_SECRET=change_this_secret_in_env
+      - TOKEN_TTL_HOURS=24
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: dietapp-db
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpass
+      - MYSQL_DATABASE=dietapp
+      - MYSQL_USER=dietuser
+      - MYSQL_PASSWORD=dietpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: dietapp-phpmyadmin
+    restart: unless-stopped
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=dietuser
+      - PMA_PASSWORD=dietpass
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+
